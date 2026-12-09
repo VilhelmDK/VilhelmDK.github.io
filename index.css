@@ -1,0 +1,127 @@
+body {
+    background-color: #000;
+    font-family: "Varela", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #fff;
+    margin: 0;
+    padding: 50px 20px;
+    text-align: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+p {
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+
+a.button {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 12px 24px;
+    border: 1px solid #444;
+    position: relative;
+}
+
+a.button::before { content: "[ "; }
+a.button::after  { content: " ]"; }
+
+a.button:hover {
+    border-color: #fff;
+}
+a.button:hover::before { content: "[-- "; }
+a.button:hover::after  { content: " --]"; }
+
+
+.gallery {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 16px;
+    margin: 40px auto;
+    max-width: 900px;
+    border: 1px solid #444;          /* thin border, like the buttons */
+    background-color: #fff;           /* white bg kept for your map */
+    -webkit-overflow-scrolling: touch;
+}
+
+.gallery::-webkit-scrollbar {
+    height: 10px;
+}
+
+.gallery::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-top: 1px solid #444;
+}
+
+.gallery::-webkit-scrollbar-thumb {
+    background: #444;
+}
+
+.gallery::-webkit-scrollbar-thumb:hover {
+    background: #000;
+}
+
+.gallery img {
+    flex: 0 0 auto;
+    height: 260px;
+    width: auto;                      /* full image, natural aspect ratio */
+    max-width: none;                  /* in case a global img rule caps it */
+    scroll-snap-align: center;
+    border: 1px solid #444;           /* matches button border weight */
+    background: #fff;                 /* clean edges for transparent PNGs */
+    padding: 8px;                     /* like the button's inner spacing */
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+}
+
+.gallery img:hover {
+    border-color: #000;               /* same idea as button:hover */
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    body {
+        padding: 30px 12px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+    }
+
+    a.button {
+        display: block;
+        padding: 14px 10px;
+    }
+
+    a.button:active {
+        border-color: #fff;
+    }
+
+    .gallery {
+        padding: 10px;
+        gap: 10px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .gallery img {
+        height: auto;                 /* size by width instead */
+        width: 85vw;                  /* fills most of the phone screen */
+        max-height: 70vh;             /* portrait shots never get gigantic */
+        object-fit: contain;          /* always shows the whole image */
+    }
+}
